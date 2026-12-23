@@ -202,6 +202,19 @@ python sample.py \
 
 If you'd like to sample from a model you trained, use the `--out_dir` to point the code appropriately. You can also prompt the model with some text from a file, e.g. ```python sample.py --start=FILE:prompt.txt```.
 
+### Example Usage on CPU / Windows
+
+If you do not have a CUDA GPU (or are running in Windows PowerShell where `\` line continuation is not used), you can run a quick inference test on CPU with the smallest pretrained `gpt2` (124M) model:
+
+```sh
+python sample.py --init_from=gpt2 --device=cpu --start="Deep learning is" --num_samples=2 --max_new_tokens=50
+```
+
+- `--init_from=gpt2`: loads the pretrained 124M GPT-2 checkpoint from Hugging Face.
+- `--device=cpu`: runs inference on CPU instead of requiring a CUDA GPU.
+- `--start`: sets the initial text prompt.
+- `--num_samples` / `--max_new_tokens`: controls how many sequences and tokens to generate.
+
 ## efficiency notes
 
 For simple model benchmarking and profiling, `bench.py` might be useful. It's identical to what happens in the meat of the training loop of `train.py`, but omits much of the other complexities.
